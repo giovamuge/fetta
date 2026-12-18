@@ -1,110 +1,92 @@
+<p align="center">
+	<img src="docs/hero.png" alt="Fetta: allocation result with per-recipient delta" width="800">
+</p>
+
 # Fetta
 
-> Distribute indivisible packages among multiple recipients in proportion — minimising deviation from the target weight.
+Split indivisible packages among several recipients in proportion, with the smallest possible deviation from each target weight.
 
 [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/giovamuge/fetta)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-support-FFDD00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/giovamuge)
 
----
+## Preview
 
-## What is Fetta?
+<table>
+	<tr>
+		<td width="283"><img src="docs/preview-form.png" alt="Input: package sizes and proportions" width="283"></td>
+		<td width="369"><img src="docs/preview-result.png" alt="Result: target, assigned weight and delta per recipient" width="369"></td>
+		<td width="218"><img src="docs/preview-history.png" alt="Calculation history" width="218"></td>
+	</tr>
+	<tr>
+		<td align="center">Input</td>
+		<td align="center">Result</td>
+		<td align="center">History</td>
+	</tr>
+</table>
 
-Fetta solves a common logistics problem: you have packages of fixed sizes and need to split the total weight among several people as fairly as possible. Enter the available package sizes, the desired proportions, and Fetta finds the optimal allocation automatically.
+## What it does
 
-Supports **Italian** and **English**, and respects your system's **dark / light** preference.
+You have packages of fixed sizes and want to split the total weight among several people as fairly as possible. Enter the package sizes, the proportions, and Fetta finds the allocation.
 
-## Features
+- **Proportional allocation**: exact DFS solver, with a greedy-with-swaps fallback
+- **Multiple package sizes**: weight (kg) × quantity per size
+- **Import**: load packages and proportions from a file
+- **History**: last 20 calculations, stored in `localStorage`
+- **Export**: results as CSV or TXT
+- **Italian and English**, dark / light / system theme
 
-|                                |                                                   |
-| ------------------------------ | ------------------------------------------------- |
-| ⚖️ Proportional allocation     | DFS exact solver + greedy-with-swaps fallback     |
-| 📦 Multiple package sizes      | Weight (kg) × quantity per size                   |
-| 🕑 History                     | Last 20 calculations, persisted in `localStorage` |
-| 📤 Export                      | Download results as **CSV** or **TXT**            |
-| 🌗 Dark / light / system theme | Powered by `next-themes`                          |
-| 🌐 Multilingual                | Italian & English, switchable at runtime          |
+Everything runs in the browser: no backend, no environment variables.
 
 ## Getting started
 
-### Prerequisites
-
-- Node.js ≥ 20
-- npm ≥ 10
-
-### Installation
+Requires Node.js ≥ 20 and npm ≥ 10.
 
 ```bash
 git clone https://github.com/giovamuge/fetta.git
 cd fetta
 npm install
+npm run dev     # http://localhost:3000
 ```
 
-### Development
+Production build:
 
 ```bash
-npm run dev
-```
-
-Open [http://localhost:3000](http://localhost:3000) in your browser. The app hot-reloads on every save.
-
-### Production build
-
-```bash
-npm run build   # type-checks + generates static output
-npm start       # serves the production build locally
+npm run build   # type check + static output
+npm start
 ```
 
 ## Usage
 
-1. **Packages** — add one row per package size: enter the weight in kg and how many units are available.
-2. **Proportions** — add one row per recipient: enter a name and a relative weight (e.g. `2 / 3 / 5`).
-3. Press **Calculate distribution**. Fetta solves the allocation and shows:
-    - a summary card (total weight, packages used, total error, strategy);
-    - a breakdown table with target vs. assigned weight and delta per recipient.
-4. Use **CSV** or **TXT** to export the results.
-5. Previous calculations are stored automatically. Open **History** to restore any past input.
+1. **Packages**: one row per size, with weight in kg and available units.
+2. **Proportions**: one row per recipient, with a name and a relative weight (e.g. `2 / 3 / 5`).
+3. **Calculate distribution**: Fetta shows total weight, packages used, total error and strategy, plus target, assigned weight and delta for each recipient.
+4. Export with **CSV** or **TXT**. Reopen past inputs from **History**.
 
-## Deploy to Vercel
+## Deploy
 
-### One-click
-
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/giovamuge/fetta)
-
-### Manual steps
-
-1. Fork this repository on GitHub.
-2. Go to [vercel.com](https://vercel.com) and sign in (free account works).
-3. Click **Add New → Project** and import your fork.
-4. Vercel auto-detects Next.js — no configuration required.
-5. Click **Deploy**.
-
-The app will be live in under a minute at the URL Vercel assigns.
-
-> **No environment variables required.** The app is fully client-side — the solver runs in the browser and history is stored in `localStorage`.
-
-### Custom domain
-
-In your Vercel project settings → **Domains**, add your domain and follow the DNS instructions.
+Fork the repository, import it on [Vercel](https://vercel.com) (**Add New → Project**) and deploy. Next.js is detected automatically, no configuration needed. Or use the one-click button above.
 
 ## Tech stack
 
-| Layer         | Library                                                                      |
-| ------------- | ---------------------------------------------------------------------------- |
-| Framework     | [Next.js 16](https://nextjs.org) — App Router, TypeScript, static generation |
-| UI components | [shadcn/ui](https://ui.shadcn.com) on `@base-ui/react`                       |
-| Styling       | [Tailwind CSS v4](https://tailwindcss.com)                                   |
-| Forms         | [react-hook-form](https://react-hook-form.com) + [Zod](https://zod.dev)      |
-| Dark mode     | [next-themes](https://github.com/pacocoursey/next-themes)                    |
+| Layer     | Library                                                                     |
+| --------- | --------------------------------------------------------------------------- |
+| Framework | [Next.js 16](https://nextjs.org): App Router, TypeScript, static generation |
+| UI        | [shadcn/ui](https://ui.shadcn.com) on `@base-ui/react`                      |
+| Styling   | [Tailwind CSS v4](https://tailwindcss.com)                                  |
+| Forms     | [react-hook-form](https://react-hook-form.com) + [Zod](https://zod.dev)     |
+| Theme     | [next-themes](https://github.com/pacocoursey/next-themes)                   |
 
 ## Contributing
 
-Pull requests are welcome. For major changes, please open an issue first to discuss what you would like to change.
+Pull requests are welcome. For larger changes, open an issue first. Before opening a PR:
 
-```bash
-# Lint + format
-npx prettier . --write
-npm run build          # must pass before opening a PR
-```
+- [ ] `npx prettier --check .` passes
+- [ ] `npm run build` passes
+
+## Support the project
+
+If Fetta is useful to you, you can [buy me a coffee](https://buymeacoffee.com/giovamuge). Contributions go into the time spent maintaining it: bug fixes, new features and keeping dependencies up to date.
 
 ## License
 
