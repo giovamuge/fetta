@@ -14,9 +14,9 @@ A tool to portion packages proportionally among several people, keeping waste to
 
 <table>
 	<tr>
-		<td width="283"><img src="docs/preview-form.png" alt="Input: package sizes and proportions" width="283"></td>
-		<td width="369"><img src="docs/preview-result.png" alt="Result: target, assigned weight and delta per recipient" width="369"></td>
-		<td width="218"><img src="docs/preview-history.png" alt="Calculation history" width="218"></td>
+		<td width="302"><img src="docs/preview-form.png" alt="Input: package sizes and proportions" width="302"></td>
+		<td width="362"><img src="docs/preview-result.png" alt="Result: target, assigned weight and delta per recipient" width="362"></td>
+		<td width="206"><img src="docs/preview-history.png" alt="Calculation history" width="206"></td>
 	</tr>
 	<tr>
 		<td align="center">Input</td>
