@@ -4,7 +4,7 @@
 
 # Fetta
 
-Split indivisible packages among several recipients in proportion, with the smallest possible deviation from each target weight.
+A tool to portion packages proportionally among several people, keeping waste to a minimum.
 
 [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/giovamuge/fetta)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
