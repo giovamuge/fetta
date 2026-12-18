@@ -83,7 +83,7 @@ export default function Home() {
 			{/* Navbar */}
 			<header className="sticky top-0 z-40 border-b bg-background/80 backdrop-blur supports-backdrop-filter:bg-background/60">
 				<div className="container mx-auto max-w-5xl px-4 h-14 flex items-center justify-between">
-					<span className="font-semibold text-sm flex items-center gap-2">
+					<span className="font-medium text-sm flex items-center gap-2">
 						<Calculator className="size-4" />
 						{dict.appName}
 					</span>
@@ -103,7 +103,7 @@ export default function Home() {
 			<main className="flex-1 container mx-auto max-w-5xl px-4 py-10 space-y-8">
 				{/* Header */}
 				<div className="space-y-2">
-					<h1 className="text-4xl font-bold tracking-tight flex items-center gap-3">
+					<h1 className="text-4xl font-medium tracking-tight">
 						{dict.appTite}
 					</h1>
 					<p className="text-muted-foreground text-sm">
@@ -126,7 +126,7 @@ export default function Home() {
 						/>
 
 						{/* Input grid */}
-						<div className="grid gap-4 md:grid-cols-2">
+						<div className="grid gap-4 md:grid-cols-2 md:items-start">
 							<PackageInput />
 							<ProportionInput />
 						</div>

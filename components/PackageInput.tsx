@@ -89,7 +89,7 @@ export function PackageInput() {
 					<span className="text-xs font-medium text-muted-foreground">
 						{dict.quantity}
 					</span>
-					<span />
+					<span className="w-8" />
 				</div>
 
 				{fields.map((field, index) => (
@@ -102,7 +102,8 @@ export function PackageInput() {
 								type="number"
 								step="0.001"
 								min="0.001"
-								placeholder="es. 5"
+								placeholder={dict.weightPlaceholder}
+								aria-label={dict.weightKg}
 								{...register(`packages.${index}.weightKg`)}
 								aria-invalid={
 									!!errors.packages?.[index]?.weightKg
@@ -119,7 +120,8 @@ export function PackageInput() {
 								type="number"
 								step="1"
 								min="1"
-								placeholder="es. 3"
+								placeholder={dict.quantityPlaceholder}
+								aria-label={dict.quantity}
 								{...register(
 									`packages.${index}.availableCount`
 								)}
@@ -145,7 +147,7 @@ export function PackageInput() {
 							disabled={fields.length === 1}
 							aria-label={dict.removePackage}
 						>
-							<Trash2 size={16} />
+							<Trash2 />
 						</Button>
 					</div>
 				))}
