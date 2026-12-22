@@ -51,12 +51,9 @@ export function HistorySheet({
 						<History />
 						{dict.history}
 						{entries.length > 0 && (
-							<Badge
-								variant="secondary"
-								className="ml-1 h-4 min-w-4 px-1 text-[10px]"
-							>
+							<span className="text-muted-foreground tabular-nums">
 								{entries.length}
-							</Badge>
+							</span>
 						)}
 					</Button>
 				}
@@ -165,14 +162,7 @@ export function HistorySheet({
 													) / 1000}{" "}
 													kg
 												</Badge>
-												<Badge
-													variant={
-														result.strategyUsed ===
-														"exact"
-															? "default"
-															: "secondary"
-													}
-												>
+												<Badge variant="outline">
 													{result.strategyUsed}
 												</Badge>
 											</div>

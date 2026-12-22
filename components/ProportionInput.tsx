@@ -12,7 +12,6 @@ import {
 	CardHeader,
 	CardTitle,
 } from "@/components/ui/card";
-import { Field, FieldError, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { useLocale } from "@/components/LocaleProvider";
 import { parseProportions } from "@/lib/importParsers";
@@ -78,61 +77,65 @@ export function ProportionInput() {
 					</Button>
 				</CardAction>
 			</CardHeader>
-			<CardContent className="space-y-4">
+			<CardContent className="space-y-3">
 				{importMsg && (
 					<p className="text-xs text-muted-foreground">{importMsg}</p>
 				)}
+				{/* Column headers */}
+				<div className="grid grid-cols-[1fr_1fr_auto] gap-2 px-1">
+					<span className="text-xs font-medium text-muted-foreground">
+						{dict.aliasName}
+					</span>
+					<span className="text-xs font-medium text-muted-foreground">
+						{dict.proportion}
+					</span>
+					<span className="w-8" />
+				</div>
+
 				{fields.map((field, index) => {
 					const errs = errors.proportions?.[index];
 					return (
-						<div key={field.id} className="flex gap-2 items-start">
-							<Field
-								data-invalid={errs?.alias ? "true" : undefined}
-								className="flex-1"
-							>
-								<FieldLabel
-									htmlFor={`proportions.${index}.alias`}
-								>
-									{dict.aliasName}
-								</FieldLabel>
+						<div
+							key={field.id}
+							className="grid grid-cols-[1fr_1fr_auto] gap-2 items-start"
+						>
+							<div>
 								<Input
-									id={`proportions.${index}.alias`}
 									type="text"
-									placeholder={`es. Parte ${index + 1}`}
+									placeholder={dict.aliasPlaceholder(
+										index + 1
+									)}
+									aria-label={dict.aliasName}
 									{...register(`proportions.${index}.alias`)}
+									aria-invalid={!!errs?.alias}
 								/>
-								<FieldError
-									errors={errs?.alias ? [errs.alias] : []}
-								/>
-							</Field>
-
-							<Field
-								data-invalid={errs?.weight ? "true" : undefined}
-								className="flex-1"
-							>
-								<FieldLabel
-									htmlFor={`proportions.${index}.weight`}
-								>
-									{dict.proportion}
-								</FieldLabel>
+								{errs?.alias && (
+									<p className="text-xs text-destructive mt-1">
+										{errs.alias.message}
+									</p>
+								)}
+							</div>
+							<div>
 								<Input
-									id={`proportions.${index}.weight`}
 									type="number"
 									step="0.1"
 									min="0.001"
-									placeholder="es. 2"
+									placeholder={dict.proportionPlaceholder}
+									aria-label={dict.proportion}
 									{...register(`proportions.${index}.weight`)}
+									aria-invalid={!!errs?.weight}
 								/>
-								<FieldError
-									errors={errs?.weight ? [errs.weight] : []}
-								/>
-							</Field>
-
+								{errs?.weight && (
+									<p className="text-xs text-destructive mt-1">
+										{errs.weight.message}
+									</p>
+								)}
+							</div>
 							<Button
 								type="button"
 								variant="ghost"
 								size="icon"
-								className="mt-6 shrink-0"
+								className="text-muted-foreground hover:text-destructive"
 								onClick={() => remove(index)}
 								disabled={fields.length === 1}
 								aria-label={dict.removeProportionAriaLabel}

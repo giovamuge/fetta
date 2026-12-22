@@ -1,7 +1,6 @@
 "use client";
 
 import { Download, FileText } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
 	Card,
@@ -57,6 +56,10 @@ function formatPercent(weight: number, total: number): string {
 export function ResultsDisplay({ result, name }: ResultsDisplayProps) {
 	const totalProp = result.parts.reduce((s, p) => s + p.proportionWeight, 0);
 	const { dict } = useLocale();
+	const deltas = result.parts.map(
+		(p) => Math.round((p.assignedWeightKg - p.targetWeightKg) * 1000) / 1000
+	);
+	const maxAbsDelta = Math.max(...deltas.map(Math.abs));
 
 	return (
 		<Card>
@@ -92,7 +95,7 @@ export function ResultsDisplay({ result, name }: ResultsDisplayProps) {
 							<p className="text-xs text-muted-foreground">
 								{dict.totalWeight}
 							</p>
-							<p className="font-semibold">
+							<p className="font-medium tabular-nums">
 								{formatKg(result.totalWeightKg)}
 							</p>
 						</CardContent>
@@ -102,11 +105,9 @@ export function ResultsDisplay({ result, name }: ResultsDisplayProps) {
 							<p className="text-xs text-muted-foreground">
 								{dict.assignedPackages}
 							</p>
-							<p className="font-semibold">
-								{result.totalAssignedPackageCount}
-								<span className="text-muted-foreground font-normal">
-									/{result.totalInputPackageCount}
-								</span>
+							<p className="font-medium tabular-nums">
+								{result.totalAssignedPackageCount}/
+								{result.totalInputPackageCount}
 							</p>
 						</CardContent>
 					</Card>
@@ -115,25 +116,17 @@ export function ResultsDisplay({ result, name }: ResultsDisplayProps) {
 							<p className="text-xs text-muted-foreground">
 								{dict.totalError}
 							</p>
-							<p className="font-semibold">
+							<p className="font-medium tabular-nums">
 								{formatKg(result.totalAbsoluteErrorKg)}
 							</p>
 						</CardContent>
 					</Card>
 					<Card size="sm">
-						<CardContent className="flex flex-col gap-1">
+						<CardContent className="flex flex-col gap-0.5">
 							<p className="text-xs text-muted-foreground">
 								{dict.strategy}
 							</p>
-							<Badge
-								variant={
-									result.strategyUsed === "exact"
-										? "default"
-										: "secondary"
-								}
-							>
-								{result.strategyUsed}
-							</Badge>
+							<p className="font-medium">{result.strategyUsed}</p>
 						</CardContent>
 					</Card>
 				</div>
@@ -141,7 +134,7 @@ export function ResultsDisplay({ result, name }: ResultsDisplayProps) {
 				<Separator />
 
 				{/* Table already provides its own scroll container */}
-				<Table>
+				<Table className="tabular-nums">
 					<TableHeader>
 						<TableRow>
 							<TableHead>{dict.alias}</TableHead>
@@ -164,10 +157,13 @@ export function ResultsDisplay({ result, name }: ResultsDisplayProps) {
 						</TableRow>
 					</TableHeader>
 					<TableBody>
-						{result.parts.map((part) => {
+						{result.parts.map((part, i) => {
 							const delta =
 								part.assignedWeightKg - part.targetWeightKg;
-							const deltaNum = Math.round(delta * 1000) / 1000;
+							const deltaNum = deltas[i];
+							const isLargest =
+								deltaNum !== 0 &&
+								Math.abs(deltaNum) === maxAbsDelta;
 							const deltaLabel =
 								deltaNum === 0
 									? dict.deltaNoError
@@ -192,27 +188,33 @@ export function ResultsDisplay({ result, name }: ResultsDisplayProps) {
 										{formatKg(part.assignedWeightKg)}
 									</TableCell>
 									<TableCell
-										className={`text-right font-mono text-sm ${
+										className={`text-right ${
 											deltaNum === 0
 												? "text-muted-foreground"
-												: deltaNum > 0
-													? "text-green-600 dark:text-green-400"
-													: "text-red-600 dark:text-red-400"
+												: ""
 										}`}
 									>
 										<Tooltip>
-											<TooltipTrigger>
+											<TooltipTrigger
+												className={
+													isLargest
+														? "-mx-1 bg-primary px-1 text-primary-foreground"
+														: undefined
+												}
+											>
 												{formatDelta(delta)}
 											</TooltipTrigger>
 											<TooltipContent>
-												{deltaLabel}
+												{isLargest
+													? `${deltaLabel} · ${dict.largestDelta}`
+													: deltaLabel}
 											</TooltipContent>
 										</Tooltip>
 									</TableCell>
 									<TableCell className="text-right">
 										{part.packageCount}
 									</TableCell>
-									<TableCell className="text-muted-foreground text-sm">
+									<TableCell className="text-muted-foreground">
 										{formatComposition(
 											part.breakdownBySize
 										)}
